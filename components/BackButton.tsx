@@ -1,16 +1,14 @@
 "use client";
 
 import { useRouter } from "next/navigation";
+import Button from "./ui/Button";
 
 export default function BackButton() {
   const router = useRouter();
 
   return (
-    <button
-      className="rounded-lg bg-slate-700 px-4 py-2"
-      onClick={() => router.back()}
-    >
-      + Go Back
-    </button>
+    <Button size="md" variant="danger" onClick={() => router.back()}>
+      Go back
+    </Button>
   );
 }

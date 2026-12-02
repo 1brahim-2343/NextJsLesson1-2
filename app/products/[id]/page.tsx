@@ -1,5 +1,7 @@
 import BackButton from "@/components/BackButton";
 import LikeButton from "@/components/LikeButton";
+import ProductReviews from "@/components/ProductReviews";
+import Badge from "@/components/ui/Badge";
 import { getProductById } from "@/lib/products";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -54,6 +56,7 @@ export default async function ProductDetailPage({ params }: PageProps) {
           <LikeButton />
         </div>
       </div>
+      <ProductReviews key={product.id}/>
     </section>
   );
 }

@@ -1,16 +1,19 @@
 "use client";
-import React, { useState } from "react";
+
+import { useState } from "react";
+import Button from "@/components/ui/Button";
 
 export default function LikeButton() {
   const [liked, setLiked] = useState(false);
+
   return (
-    <button
-      type="button"
+    <Button
+      variant={liked ? "danger" : "outline"}
+      size="sm"
       aria-pressed={liked}
-      onClick={() => setLiked((prev) => !prev)}
-      className={`rounded-lg px-4 py-2 ${liked ? "bg-red-600" : "bg-stale-700"}`}
+      onClick={() => setLiked((previous) => !previous)}
     >
-      {liked ? "liked" : "like"}
-    </button>
+      {liked ? "♥ Liked" : "♡ Like"}
+    </Button>
   );
 }
